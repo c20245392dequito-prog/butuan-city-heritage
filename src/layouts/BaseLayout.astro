@@ -28,10 +28,18 @@ const {
         </script>
     </head>
     <body class="min-h-screen flex flex-col font-sans">
+        <div
+            id="scroll-progress"
+            aria-hidden="true"
+            class="fixed top-0 left-0 z-50 h-1 w-full origin-left scale-x-0 bg-accent"
+        ></div>
         <Header />
         <main class="flex-1">
             <slot />
         </main>
         <Footer />
+        <script>
+            import "../scripts/animations.js";
+        </script>
     </body>
 </html>
