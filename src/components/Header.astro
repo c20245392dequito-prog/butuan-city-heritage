@@ -8,7 +8,7 @@ const links = [
 const path = Astro.url.pathname;
 ---
 
-<header class="bg-surface border-b border-accent/40">
+<header class="border-b border-accent/30 bg-surface/95 shadow-sm backdrop-blur">
     <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
         <a href="/" class="font-display text-xl font-bold">
             Butuan Heritage
@@ -20,7 +20,7 @@ const path = Astro.url.pathname;
                         <a
                             href={l.href}
                             aria-current={path === l.href ? "page" : undefined}
-                            class="hover:underline underline-offset-4 aria-[current=page]:font-bold aria-[current=page]:underline"
+                            class="rounded-full px-3 py-1.5 transition-colors hover:bg-accent/15 hover:text-accent-2 aria-[current=page]:bg-accent/20 aria-[current=page]:font-semibold aria-[current=page]:text-accent-2"
                         >
                             {l.label}
                         </a>
@@ -32,7 +32,7 @@ const path = Astro.url.pathname;
             id="theme-toggle"
             type="button"
             aria-label="Toggle dark mode"
-            class="rounded border border-accent px-3 py-1 text-sm hover:bg-accent hover:text-[#2b2118]"
+            class="rounded-full border border-accent/70 px-4 py-1.5 text-sm font-medium shadow-sm transition hover:-translate-y-0.5 hover:bg-accent hover:text-[#2b2118] hover:shadow-md"
         >
             Theme
         </button>

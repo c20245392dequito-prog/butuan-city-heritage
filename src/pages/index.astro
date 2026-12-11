@@ -3,28 +3,201 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
 import { landmarks } from "../data/landmarks.js";
+import { festivals } from "../data/festivals.js";
 
 const featured = landmarks.slice(0, 3);
+const heroSlides = [
+	{
+		image: "/images/hero-cathedral.jpg",
+		alt: "St. Joseph Cathedral in Butuan City",
+	},
+	...landmarks.map((landmark) => ({
+		image: landmark.image,
+		alt: landmark.imageAlt ?? landmark.name,
+	})),
+	...festivals.map((festival) => ({
+		image: festival.image,
+		alt: festival.imageAlt ?? festival.name,
+	})),
+];
 ---
 
 <BaseLayout title="Home">
-	<section class="hero bg-surface border-b-4 border-accent">
-		<div class="mx-auto max-w-6xl px-4 py-24">
-			<h1 class="hero-title font-display text-5xl sm:text-6xl font-bold">
+	<section
+		class="hero relative isolate flex h-[calc(100svh-3.5rem)] min-h-[28rem] items-end overflow-hidden border-b-4 border-accent bg-black"
+		data-hero-carousel
+		data-slides={JSON.stringify(heroSlides)}
+	>
+		<img
+			id="home-hero-image"
+			src={heroSlides[0].image}
+			alt="St. Joseph Cathedral in Butuan City"
+			width="1280"
+			height="853"
+			fetchpriority="high"
+			class="absolute inset-0 -z-10 h-full w-full object-cover object-[center_25%] transition-opacity duration-500"
+		/>
+
+		<!-- dark fade at the bottom only, so the top of the photo stays clear -->
+		<div
+			class="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent"
+			aria-hidden="true"
+		></div>
+
+		<div class="mx-auto w-full max-w-6xl px-4 pb-8 text-center sm:text-left">
+			<h1 class="hero-title font-display text-4xl sm:text-6xl font-bold text-white">
 				Butuan City
 			</h1>
-			<p class="hero-tagline mt-4 max-w-xl text-lg text-muted">
+			<p class="hero-tagline mt-2 max-w-xl text-base sm:text-lg text-white/90 mx-auto sm:mx-0">
 				Where ancient balangay boats and a golden past still tell the
 				story of Mindanao.
 			</p>
 			<a
 				href="/landmarks"
-				class="hero-cta mt-8 inline-block rounded bg-accent px-6 py-3 font-semibold text-[#2b2118] hover:opacity-90"
+				class="hero-cta group mt-5 inline-flex items-center gap-3 rounded-full px-6 py-3 font-semibold text-[#2b2118] shadow-lg"
 			>
 				Explore the landmarks
+				<svg
+					aria-hidden="true"
+					viewBox="0 0 20 20"
+					fill="none"
+					class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+				>
+					<path
+						d="M4 10h12m-5-5 5 5-5 5"
+						stroke="currentColor"
+						stroke-width="1.8"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					/>
+				</svg>
 			</a>
+			<div
+				class="mt-5 flex items-center gap-3"
+				role="group"
+				aria-label="Homepage image slideshow controls"
+			>
+				<button
+					type="button"
+					data-slide-direction="-1"
+					aria-label="Previous image"
+					class="rounded-full border border-white/60 bg-black/20 px-4 py-2 text-sm text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-white"
+				>
+					Previous
+				</button>
+				<button
+					type="button"
+					data-slide-direction="1"
+					aria-label="Next image"
+					class="rounded-full border border-white/60 bg-black/20 px-4 py-2 text-sm text-white shadow-sm backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-white"
+				>
+					Next
+				</button>
+				<span data-slide-status class="sr-only" aria-live="polite">
+					St. Joseph Cathedral in Butuan City
+				</span>
+			</div>
 		</div>
 	</section>
+
+	<script>
+		interface HeroSlide {
+			image: string;
+			alt: string;
+		}
+
+		const carousel = document.querySelector<HTMLElement>("[data-hero-carousel]");
+		const heroImage = document.querySelector<HTMLImageElement>("#home-hero-image");
+		const slideStatus = carousel?.querySelector<HTMLElement>("[data-slide-status]");
+		const slides = JSON.parse(carousel?.dataset.slides ?? "[]") as HeroSlide[];
+		const controls = carousel?.querySelectorAll<HTMLButtonElement>("[data-slide-direction]");
+
+		if (!carousel || !heroImage || !slideStatus || !controls || slides.length < 2) {
+			throw new Error("Homepage image slideshow is missing required elements.");
+		}
+
+		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		let currentSlide = 0;
+		let isTransitioning = false;
+		let isHovered = false;
+		let isFocused = false;
+		let autoplay: number | undefined;
+
+		const showSlide = (direction: number) => {
+			if (isTransitioning) return;
+
+			const nextIndex = (currentSlide + direction + slides.length) % slides.length;
+			const nextSlide = slides[nextIndex];
+			const preloadedImage = new Image();
+			isTransitioning = true;
+			preloadedImage.onload = () => {
+				heroImage.classList.add("opacity-0");
+				window.setTimeout(() => {
+					currentSlide = nextIndex;
+					heroImage.src = preloadedImage.src;
+					heroImage.alt = nextSlide.alt;
+					slideStatus.textContent = nextSlide.alt;
+					window.requestAnimationFrame(() => heroImage.classList.remove("opacity-0"));
+					isTransitioning = false;
+				}, 250);
+			};
+			preloadedImage.onerror = () => {
+				console.error(`Unable to load homepage slideshow image: ${nextSlide.image}`);
+				isTransitioning = false;
+			};
+			preloadedImage.src = nextSlide.image;
+		};
+
+		const stopAutoplay = () => {
+			window.clearInterval(autoplay);
+			autoplay = undefined;
+		};
+
+		const startAutoplay = () => {
+			if (
+				!reducedMotion.matches &&
+				!document.hidden &&
+				!isHovered &&
+				!isFocused &&
+				autoplay === undefined
+			) {
+				autoplay = window.setInterval(() => showSlide(1), 6000);
+			}
+		};
+
+		controls.forEach((control) => {
+			control.addEventListener("click", () => {
+				showSlide(Number(control.dataset.slideDirection));
+			});
+		});
+		carousel.addEventListener("mouseenter", () => {
+			isHovered = true;
+			stopAutoplay();
+		});
+		carousel.addEventListener("mouseleave", () => {
+			isHovered = false;
+			startAutoplay();
+		});
+		carousel.addEventListener("focusin", () => {
+			isFocused = true;
+			stopAutoplay();
+		});
+		carousel.addEventListener("focusout", (event) => {
+			if (!(event.relatedTarget instanceof Node) || !carousel.contains(event.relatedTarget)) {
+				isFocused = false;
+				startAutoplay();
+			}
+		});
+		document.addEventListener("visibilitychange", () => {
+			if (document.hidden) stopAutoplay();
+			else startAutoplay();
+		});
+		reducedMotion.addEventListener("change", () => {
+			if (reducedMotion.matches) stopAutoplay();
+			else startAutoplay();
+		});
+		startAutoplay();
+	</script>
 
 	<Section
 		title="Destination Overview"

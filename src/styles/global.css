@@ -32,5 +32,85 @@
 
 body {
     background-color: var(--bg);
+    background-image: radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(in srgb, var(--accent) 9%, transparent),
+        transparent 42rem
+    );
+    background-repeat: no-repeat;
     color: var(--fg);
+}
+
+::selection {
+    background-color: var(--accent);
+    color: #2b2118;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 3px;
+}
+
+.hero-cta {
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        color-mix(in srgb, var(--accent) 78%, var(--accent-2))
+    );
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 25%, transparent);
+    transition:
+        transform 200ms ease,
+        box-shadow 200ms ease,
+        filter 200ms ease;
+}
+
+.hero-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.heritage-card {
+    transition:
+        transform 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.heritage-card:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px color-mix(in srgb, var(--accent) 16%, transparent);
+    transform: translateY(-4px);
+}
+
+.page-header {
+    background-image: linear-gradient(
+        115deg,
+        color-mix(in srgb, var(--accent) 12%, var(--surface)),
+        var(--surface) 65%
+    );
+}
+
+@media (hover: hover) {
+    .heritage-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 16px 36px color-mix(in srgb, var(--accent) 16%, transparent);
+        transform: translateY(-4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-cta,
+    .heritage-card {
+        transition: none;
+    }
+
+    .hero-cta:hover,
+    .heritage-card:focus-within {
+        transform: none;
+    }
+
+    .heritage-card:hover {
+        transform: none;
+    }
 }
