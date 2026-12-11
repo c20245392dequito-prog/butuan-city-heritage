@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout title="Visit">
+    <PageHeader
+        title="Visitor Guide"
+        subtitle="Everything you need to plan a trip to Butuan."
+    />
+    <Section title="Practical Information">
+        <dl class="grid gap-6 sm:grid-cols-3">
+            <div class="reveal rounded-lg border border-accent/40 bg-surface p-4">
+                <dt class="font-bold">How to get there</dt>
+                <dd class="mt-2 text-sm text-muted">
+                    Fly into Bancasi Airport (Butuan), or take a bus or van from
+                    Davao, Cagayan de Oro, or Surigao.
+                </dd>
+            </div>
+            <div class="reveal rounded-lg border border-accent/40 bg-surface p-4">
+                <dt class="font-bold">Best months to visit</dt>
+                <dd class="mt-2 text-sm text-muted">
+                    Drier months, roughly March to May, are easier for
+                    sightseeing. For festivals, plan around July to August.
+                </dd>
+            </div>
+            <div class="reveal rounded-lg border border-accent/40 bg-surface p-4">
+                <dt class="font-bold">Tourism office hours</dt>
+                <dd class="mt-2 text-sm text-muted">
+                    Typically Monday to Friday, 8:00 AM to 5:00 PM. Confirm with
+                    the Butuan City Tourism Office before you go.
+                </dd>
+            </div>
+        </dl>
+    </Section>
+    <Section title="Tourism Inquiry & Feedback">
+        <ContactForm />
+    </Section>
+</BaseLayout>

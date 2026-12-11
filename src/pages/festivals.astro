@@ -1,11 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/festivals.js";
+import { tips } from "../data/tips.js";
 ---
 
 <BaseLayout title="Festivals">
-    <section class="mx-auto max-w-6xl px-4 py-16">
-        <h1 class="font-display text-4xl font-bold">
-            Festivals & Cultural Calendar
-        </h1>
-    </section>
+    <PageHeader
+        title="Festivals & Cultural Calendar"
+        subtitle="Celebrations that keep Butuan's heritage alive."
+    />
+    <Section title="Annual Festivals">
+        <div class="grid gap-6 sm:grid-cols-2">
+            {festivals.map((f) => (
+                <FestivalCard festival={f} />
+            ))}
+        </div>
+    </Section>
+    <Section title="Visitor Etiquette & Travel Tips">
+        <ul class="grid gap-4 sm:grid-cols-2">
+            {tips.map((t) => (
+                <li class="reveal rounded-lg border border-accent/40 bg-surface p-4">
+                    <h3 class="font-bold">{t.title}</h3>
+                    <p class="mt-1 text-sm text-muted">{t.text}</p>
+                </li>
+            ))}
+        </ul>
+    </Section>
 </BaseLayout>

@@ -1,12 +1,71 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import { landmarks } from "../data/landmarks.js";
+
+const featured = landmarks.slice(0, 3);
 ---
 
 <BaseLayout title="Home">
-	<section class="mx-auto max-w-6xl px-4 py-16">
-		<h1 class="font-display text-4xl font-bold">
-			Butuan: Ancient Balangay Boat & Gold Kingdom Guide
-		</h1>
-		<p class="mt-4 text-muted">Hero coming soon.</p>
+	<section class="hero bg-surface border-b-4 border-accent">
+		<div class="mx-auto max-w-6xl px-4 py-24">
+			<h1 class="hero-title font-display text-5xl sm:text-6xl font-bold">
+				Butuan City
+			</h1>
+			<p class="hero-tagline mt-4 max-w-xl text-lg text-muted">
+				Where ancient balangay boats and a golden past still tell the
+				story of Mindanao.
+			</p>
+			<a
+				href="/landmarks"
+				class="hero-cta mt-8 inline-block rounded bg-accent px-6 py-3 font-semibold text-[#2b2118] hover:opacity-90"
+			>
+				Explore the landmarks
+			</a>
+		</div>
 	</section>
+
+	<Section
+		title="Destination Overview"
+		intro="Butuan City, in Agusan del Norte, was a thriving trading center long before the Spanish arrived."
+	>
+		<p class="reveal max-w-3xl">
+			Archaeologists unearthed wooden balangay boats and gold artifacts
+			here, proving that Butuan traded with kingdoms across Asia centuries
+			ago. Today the city blends that ancient heritage with river life,
+			churches, museums, and lively festivals.
+		</p>
+	</Section>
+
+	<Section title="Featured Highlights">
+		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{featured.map((l) => (
+				<LandmarkCard landmark={l} />
+			))}
+		</div>
+	</Section>
+
+	<Section title="Keep Exploring">
+		<div class="reveal flex flex-wrap gap-4">
+			<a
+				href="/landmarks"
+				class="rounded border border-accent px-5 py-2 hover:bg-accent hover:text-[#2b2118]"
+			>
+				All landmarks
+			</a>
+			<a
+				href="/festivals"
+				class="rounded border border-accent px-5 py-2 hover:bg-accent hover:text-[#2b2118]"
+			>
+				Festivals & calendar
+			</a>
+			<a
+				href="/visit"
+				class="rounded border border-accent px-5 py-2 hover:bg-accent hover:text-[#2b2118]"
+			>
+				Plan your visit
+			</a>
+		</div>
+	</Section>
 </BaseLayout>
