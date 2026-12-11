@@ -54,6 +54,10 @@ then redeploy so Astro includes the key in the form. You can also put it in
 `.env` for local builds. Set the allowed domain in Web3Forms to your deployed
 site's domain.
 
+File attachments require a Web3Forms Pro subscription. The form accepts one
+optional image or document up to 5 MB. Multiple attachments require Web3Forms'
+advanced uploader.
+
 The Web3Forms access key is used by the browser form, so it will be present in
 the built page. Use the domain restrictions in your Web3Forms account, and
 never put Gmail passwords or other private credentials in this variable. The

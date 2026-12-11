@@ -62,14 +62,47 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
         <label for="message" class="block font-semibold">
             Your message
         </label>
-        <textarea
-            id="message"
-            name="message"
-            rows="5"
-            required
-            placeholder="How can we help? Include any details that may help us respond."
-            class="mt-2 w-full rounded-xl border border-accent/40 bg-bg px-4 py-3 shadow-sm transition focus:border-accent focus:ring-2 focus:ring-accent/20"
-        ></textarea>
+        <div class="relative mt-2">
+            <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                placeholder="How can we help? Include any details that may help us respond."
+                class="w-full rounded-xl border border-accent/40 bg-bg px-4 py-3 pb-14 shadow-sm transition focus:border-accent focus:ring-2 focus:ring-accent/20"
+            ></textarea>
+            <input
+                id="attachment"
+                name="attachment"
+                type="file"
+                accept=".jpg,.jpeg,.png,.gif,.webp,.avif,.heic,.heif,.bmp,.tif,.tiff,.pdf,.doc,.docx,.txt"
+                aria-label="Attach an image or document"
+                tabindex="-1"
+                class="sr-only"
+            />
+            <button
+                type="button"
+                data-attach-button
+                aria-label="Add an attachment"
+                title="Add an image or document"
+                class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-accent/40 bg-surface text-2xl font-medium leading-none text-accent-2 shadow-sm transition hover:bg-accent/20"
+            >
+                <span aria-hidden="true">+</span>
+            </button>
+        </div>
+        <div
+            data-attachment-file
+            class="mt-2 hidden items-center justify-between gap-3 rounded-xl border border-accent/25 bg-bg px-3 py-2 text-sm"
+        >
+            <span data-attachment-name class="truncate"></span>
+            <button
+                type="button"
+                data-remove-attachment
+                class="shrink-0 rounded-full px-3 py-1 font-semibold text-accent-2 transition hover:bg-accent/15"
+            >
+                Remove
+            </button>
+        </div>
     </div>
     <button
         type="submit"
@@ -93,16 +126,65 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
     const submitButton = form?.querySelector<HTMLButtonElement>(
         'button[type="submit"]',
     );
+    const attachmentInput = form?.querySelector<HTMLInputElement>("#attachment");
+    const attachButton = form?.querySelector<HTMLButtonElement>("[data-attach-button]");
+    const attachmentFile = form?.querySelector<HTMLElement>("[data-attachment-file]");
+    const attachmentName = form?.querySelector<HTMLElement>("[data-attachment-name]");
+    const removeAttachment = form?.querySelector<HTMLButtonElement>(
+        "[data-remove-attachment]",
+    );
 
-    if (!form || !status || !submitButton) {
+    if (
+        !form ||
+        !status ||
+        !submitButton ||
+        !attachmentInput ||
+        !attachButton ||
+        !attachmentFile ||
+        !attachmentName ||
+        !removeAttachment
+    ) {
         throw new Error("Tourism inquiry form is missing required elements.");
     }
+
+    const displayAttachment = () => {
+        const file = attachmentInput.files?.[0];
+        attachmentName.textContent = file?.name ?? "";
+        attachmentFile.classList.toggle("hidden", !file);
+        attachmentFile.classList.toggle("flex", Boolean(file));
+    };
+
+    attachButton.addEventListener("click", () => attachmentInput.click());
+    attachmentInput.addEventListener("change", displayAttachment);
+    removeAttachment.addEventListener("click", () => {
+        attachmentInput.value = "";
+        displayAttachment();
+        status.textContent = "";
+    });
 
     form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
+        }
+
+        const attachment = attachmentInput.files?.[0];
+        if (attachment) {
+            const allowedFile = /\.(jpe?g|png|gif|webp|avif|heic|heif|bmp|tiff?|pdf|docx?|txt)$/i.test(
+                attachment.name,
+            );
+            if (!allowedFile) {
+                status.textContent =
+                    "Choose an image, PDF, Word document, or text file.";
+                attachmentInput.focus();
+                return;
+            }
+            if (attachment.size > 5 * 1024 * 1024) {
+                status.textContent = "The attachment must be 5 MB or smaller.";
+                attachmentInput.focus();
+                return;
+            }
         }
 
         const accessKey = form.dataset.accessKey;
@@ -123,8 +205,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
             formData.set("subject", `[Butuan Heritage] ${formData.get("topic")}`);
             const response = await fetch("https://api.web3forms.com/submit", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(Object.fromEntries(formData.entries())),
+                body: formData,
             });
             let result: { success?: boolean; message?: string };
             try {
