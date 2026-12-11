@@ -8,14 +8,80 @@ import ContactForm from "../components/ContactForm.astro";
 <BaseLayout title="Tourism Inquiry & Feedback">
     <PageHeader
         title="Tourism Inquiry & Feedback"
-        subtitle="Have a question or suggestion? Send a message using the form below."
+        subtitle="Contact us with a question or share feedback about your Butuan visit."
     />
     <Section>
-        <div class="rounded-3xl border border-accent/30 bg-surface p-5 shadow-lg sm:p-8">
-            <ContactForm />
+        <div class="grid items-start gap-6 xl:grid-cols-[0.8fr_1.2fr]">
+            <aside class="rounded-3xl border border-accent/25 bg-fg p-7 text-bg shadow-lg sm:p-9">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-accent">
+                    Visitor support
+                </p>
+                <h2 class="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl">
+                    How can we help with your visit?
+                </h2>
+                <p class="mt-4 leading-relaxed text-bg/75">
+                    Send a clear message and include an email address where you
+                    can receive a reply.
+                </p>
+
+                <ul class="mt-8 space-y-3">
+                    <li class="flex items-start gap-3 rounded-2xl border border-bg/10 bg-bg/5 p-4">
+                        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-accent">
+                            01
+                        </span>
+                        <span>
+                            <span class="block font-semibold">Tourism information</span>
+                            <span class="mt-1 block text-sm text-bg/65">Ask about visiting Butuan.</span>
+                        </span>
+                    </li>
+                    <li class="flex items-start gap-3 rounded-2xl border border-bg/10 bg-bg/5 p-4">
+                        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-accent">
+                            02
+                        </span>
+                        <span>
+                            <span class="block font-semibold">Visitor feedback</span>
+                            <span class="mt-1 block text-sm text-bg/65">Share a comment about your experience.</span>
+                        </span>
+                    </li>
+                    <li class="flex items-start gap-3 rounded-2xl border border-bg/10 bg-bg/5 p-4">
+                        <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/20 text-xs font-bold text-accent">
+                            03
+                        </span>
+                        <span>
+                            <span class="block font-semibold">Planning assistance</span>
+                            <span class="mt-1 block text-sm text-bg/65">Review the visitor guide before you write.</span>
+                        </span>
+                    </li>
+                </ul>
+
+                <a
+                    href="/plan-your-visit"
+                    class="mt-7 inline-flex items-center gap-2 font-semibold text-accent underline underline-offset-4"
+                >
+                    Open the visitor guide
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+            </aside>
+
+            <div class="rounded-3xl border border-accent/30 bg-surface p-6 shadow-xl sm:p-9">
+                <div class="mb-7 border-b border-accent/20 pb-5">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-2">
+                        Send a message
+                    </p>
+                    <h2 class="mt-2 font-display text-2xl font-bold sm:text-3xl">
+                        Tourism inquiry form
+                    </h2>
+                    <p class="mt-2 text-sm leading-relaxed text-muted">
+                        Complete the fields below. Your message will be
+                        submitted to the inbox configured for this site.
+                    </p>
+                </div>
+                <ContactForm />
+            </div>
         </div>
     </Section>
-    <Section title="Keep Exploring">
+
+    <Section title="Continue Exploring">
         <nav class="flex flex-wrap gap-3" aria-label="More pages">
             <a
                 href="/visit"

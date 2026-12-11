@@ -17,7 +17,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
     </div>
     <div>
         <label for="name" class="block font-semibold">
-            Name
+            Full name
         </label>
         <input
             id="name"
@@ -25,12 +25,13 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
             type="text"
             required
             autocomplete="name"
+            placeholder="Enter your full name"
             class="mt-2 w-full rounded-xl border border-accent/40 bg-bg px-4 py-3 shadow-sm transition focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
     </div>
     <div>
         <label for="email" class="block font-semibold">
-            Email
+            Email address
         </label>
         <input
             id="email"
@@ -38,31 +39,35 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
             type="email"
             required
             autocomplete="email"
+            placeholder="you@example.com"
             class="mt-2 w-full rounded-xl border border-accent/40 bg-bg px-4 py-3 shadow-sm transition focus:border-accent focus:ring-2 focus:ring-accent/20"
         />
     </div>
     <div>
         <label for="topic" class="block font-semibold">
-            Topic
+            Inquiry type
         </label>
         <select
             id="topic"
             name="topic"
+            required
             class="mt-2 w-full rounded-xl border border-accent/40 bg-bg px-4 py-3 shadow-sm transition focus:border-accent focus:ring-2 focus:ring-accent/20"
         >
-            <option>Tourism inquiry</option>
-            <option>Visitor feedback</option>
+            <option value="" disabled selected>Select a topic</option>
+            <option value="Tourism inquiry">Tourism inquiry</option>
+            <option value="Visitor feedback">Visitor feedback</option>
         </select>
     </div>
     <div class="md:col-span-2">
         <label for="message" class="block font-semibold">
-            Message
+            Your message
         </label>
         <textarea
             id="message"
             name="message"
             rows="5"
             required
+            placeholder="How can we help? Include any details that may help us respond."
             class="mt-2 w-full rounded-xl border border-accent/40 bg-bg px-4 py-3 shadow-sm transition focus:border-accent focus:ring-2 focus:ring-accent/20"
         ></textarea>
     </div>
@@ -70,9 +75,14 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? "";
         type="submit"
         class="hero-cta w-fit rounded-full px-6 py-3 font-semibold text-[#2b2118]"
     >
-        Send message
+        Send inquiry
     </button>
-    <p id="form-status" role="status" class="self-center text-sm text-muted md:col-span-2"></p>
+    <p
+        id="form-status"
+        role="status"
+        aria-live="polite"
+        class="self-center text-sm text-muted md:col-span-2"
+    ></p>
 </form>
 
 <script>

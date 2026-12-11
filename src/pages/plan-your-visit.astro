@@ -1,50 +1,146 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 ---
 
 <BaseLayout title="Plan Your Visit">
-    <PageHeader
-        title="Plan Your Visit"
-        subtitle="A few helpful details to make planning your time in Butuan easier."
-    />
-    <Section title="Practical Information">
-        <dl class="grid gap-5 sm:grid-cols-3">
-            <div class="heritage-card reveal rounded-2xl border border-accent/30 bg-surface p-6 shadow-sm">
-                <dt class="font-display text-xl font-bold">How to get there</dt>
+    <section class="relative isolate flex min-h-[25rem] items-end overflow-hidden bg-black sm:min-h-[30rem]">
+        <img
+            src="/images/agusan-river.jpg"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+            class="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+        />
+        <div
+            class="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/55 to-black/10"
+            aria-hidden="true"
+        ></div>
+        <div class="mx-auto w-full max-w-6xl px-4 pb-12 pt-16 sm:pb-16">
+            <p class="inline-flex rounded-full border border-white/30 bg-black/20 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-white/85 backdrop-blur-sm">
+                Visitor guide
+            </p>
+            <h1 class="mt-5 max-w-3xl font-display text-4xl font-bold leading-tight text-white sm:text-6xl">
+                Plan a thoughtful visit to Butuan.
+            </h1>
+            <p class="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
+                Use these practical details as a starting point, then confirm
+                current schedules and opening hours before you travel.
+            </p>
+            <a
+                href="#practical-information"
+                class="hero-cta mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-[#2b2118]"
+            >
+                View travel details
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="h-5 w-5">
+                    <path
+                        d="M10 4v12m-5-5 5 5 5-5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <Section
+        id="practical-information"
+        title="Practical Information"
+        intro="A few essentials to help you prepare for your time in Butuan."
+    >
+        <dl class="grid gap-5 lg:grid-cols-3">
+            <div class="heritage-card reveal rounded-3xl border border-accent/30 bg-surface p-6 shadow-sm sm:p-8">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 font-display text-lg font-bold text-accent-2">
+                    01
+                </span>
+                <dt class="mt-5 font-display text-2xl font-bold">Getting here</dt>
                 <dd class="mt-3 text-sm leading-relaxed text-muted">
                     Fly into Bancasi Airport (Butuan), or take a bus or van from
-                    Davao, Cagayan de Oro, or Surigao.
+                    Davao, Cagayan de Oro, or Surigao. Check current routes and
+                    schedules with your transport provider.
                 </dd>
             </div>
-            <div class="heritage-card reveal rounded-2xl border border-accent/30 bg-surface p-6 shadow-sm">
-                <dt class="font-display text-xl font-bold">Best months to visit</dt>
+            <div class="heritage-card reveal rounded-3xl border border-accent/30 bg-surface p-6 shadow-sm sm:p-8">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 font-display text-lg font-bold text-accent-2">
+                    02
+                </span>
+                <dt class="mt-5 font-display text-2xl font-bold">When to visit</dt>
                 <dd class="mt-3 text-sm leading-relaxed text-muted">
-                    Drier months, roughly March to May, are easier for
-                    sightseeing. For festivals, plan around July to August.
+                    Drier months, roughly March to May, can be more convenient
+                    for sightseeing. For festivals, plan around July to August
+                    and confirm dates locally.
                 </dd>
             </div>
-            <div class="heritage-card reveal rounded-2xl border border-accent/30 bg-surface p-6 shadow-sm">
-                <dt class="font-display text-xl font-bold">Tourism office hours</dt>
+            <div class="heritage-card reveal rounded-3xl border border-accent/30 bg-surface p-6 shadow-sm sm:p-8">
+                <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 font-display text-lg font-bold text-accent-2">
+                    03
+                </span>
+                <dt class="mt-5 font-display text-2xl font-bold">Tourism office</dt>
                 <dd class="mt-3 text-sm leading-relaxed text-muted">
-                    Typically Monday to Friday, 8:00 AM to 5:00 PM. Confirm with
-                    the Butuan City Tourism Office before you go.
+                    Typical office hours are Monday to Friday, 8:00 AM to
+                    5:00 PM. Confirm current hours with the Butuan City Tourism
+                    Office before visiting.
                 </dd>
             </div>
         </dl>
     </Section>
-    <Section title="Need a little more help?">
+
+    <Section title="Before You Set Out">
+        <div class="grid gap-8 rounded-3xl border border-accent/25 bg-surface p-6 shadow-sm sm:p-9 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-accent-2">
+                    A simple checklist
+                </p>
+                <h2 class="mt-3 font-display text-2xl font-bold sm:text-3xl">
+                    Leave space for discovery.
+                </h2>
+                <p class="mt-3 leading-relaxed text-muted">
+                    A little preparation can make it easier to enjoy the
+                    heritage, nature, and celebrations around the city.
+                </p>
+            </div>
+            <ul class="grid gap-3 sm:grid-cols-2">
+                <li class="rounded-2xl border border-accent/20 bg-bg/70 p-4">
+                    <span class="font-semibold">Confirm transport</span>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">
+                        Check routes, schedules, and ticket details before departure.
+                    </p>
+                </li>
+                <li class="rounded-2xl border border-accent/20 bg-bg/70 p-4">
+                    <span class="font-semibold">Check event dates</span>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">
+                        Festival dates and programs may change; verify locally.
+                    </p>
+                </li>
+                <li class="rounded-2xl border border-accent/20 bg-bg/70 p-4">
+                    <span class="font-semibold">Verify opening hours</span>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">
+                        Confirm visiting hours with each site before setting out.
+                    </p>
+                </li>
+                <li class="rounded-2xl border border-accent/20 bg-bg/70 p-4">
+                    <span class="font-semibold">Ask a local question</span>
+                    <p class="mt-1 text-sm leading-relaxed text-muted">
+                        Send an inquiry if you need help planning your visit.
+                    </p>
+                </li>
+            </ul>
+        </div>
+    </Section>
+
+    <Section title="Need more information?">
         <div class="flex flex-wrap gap-3">
             <a
                 href="/tourism-inquiry"
-                class="hero-cta rounded-full px-5 py-3 font-semibold text-[#2b2118]"
+                class="hero-cta rounded-full px-6 py-3 font-semibold text-[#2b2118]"
             >
-                Contact tourism
+                Send a tourism inquiry
             </a>
             <a
                 href="/visit"
-                class="rounded-full border border-accent/50 px-5 py-3 font-semibold transition-colors hover:bg-accent/15"
+                class="rounded-full border border-accent/50 px-6 py-3 font-semibold transition-colors hover:bg-accent/15"
             >
                 Back to Visit
             </a>
