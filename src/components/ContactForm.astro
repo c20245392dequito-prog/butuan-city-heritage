@@ -1,4 +1,14 @@
 <form id="inquiry-form" class="grid max-w-3xl gap-5 md:grid-cols-2" novalidate>
+    <div class="sr-only" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+        />
+    </div>
     <div>
         <label for="name" class="block font-semibold">
             Name
@@ -64,17 +74,58 @@
         "inquiry-form",
     ) as HTMLFormElement | null;
     const status = document.getElementById("form-status");
+    const submitButton = form?.querySelector<HTMLButtonElement>(
+        'button[type="submit"]',
+    );
 
-    form?.addEventListener("submit", (e) => {
-        e.preventDefault();
+    if (!form || !status || !submitButton) {
+        throw new Error("Tourism inquiry form is missing required elements.");
+    }
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
         }
-        if (status) {
+
+        const buttonText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        status.textContent = "Sending your message...";
+
+        try {
+            const response = await fetch("/api/send-inquiry", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(Object.fromEntries(new FormData(form).entries())),
+            });
+            let result: { message?: string; error?: string };
+            try {
+                result = (await response.json()) as {
+                    message?: string;
+                    error?: string;
+                };
+            } catch (error) {
+                console.error("Inquiry endpoint returned an invalid response.", error);
+                throw new Error("Email service is unavailable. Please try again later.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result.error ?? "Unable to send your message. Please try again.");
+            }
+
+            status.textContent = result.message ?? "Your message has been sent.";
+            form.reset();
+        } catch (error) {
+            console.error("Tourism inquiry submission failed.", error);
             status.textContent =
-                "Thank you! This form is a layout demo and does not send email yet.";
+                error instanceof Error
+                    ? error.message
+                    : "Unable to send your message. Please try again.";
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = buttonText;
         }
-        form.reset();
     });
 </script>

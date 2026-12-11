@@ -1,7 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Section from "../components/Section.astro";
-import ContactForm from "../components/ContactForm.astro";
 ---
 
 <BaseLayout title="Visit">
@@ -21,7 +19,7 @@ import ContactForm from "../components/ContactForm.astro";
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <a
-                        href="#practical-information"
+                        href="/plan-your-visit"
                         class="hero-cta group inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-[#2b2118]"
                     >
                         Plan your visit
@@ -41,7 +39,7 @@ import ContactForm from "../components/ContactForm.astro";
                         </svg>
                     </a>
                     <a
-                        href="#tourism-inquiry"
+                        href="/tourism-inquiry"
                         class="rounded-full border border-accent/50 px-5 py-3 font-semibold transition-colors hover:bg-accent/15"
                     >
                         Contact tourism
@@ -104,44 +102,4 @@ import ContactForm from "../components/ContactForm.astro";
             </div>
         </div>
     </section>
-
-    <Section
-        id="practical-information"
-        title="Practical Information"
-        intro="A few helpful details to make planning your time in Butuan easier."
-    >
-        <dl class="grid gap-5 sm:grid-cols-3">
-            <div class="heritage-card reveal rounded-2xl border border-accent/30 bg-surface p-6 shadow-sm">
-                <dt class="font-display text-xl font-bold">How to get there</dt>
-                <dd class="mt-3 text-sm leading-relaxed text-muted">
-                    Fly into Bancasi Airport (Butuan), or take a bus or van from
-                    Davao, Cagayan de Oro, or Surigao.
-                </dd>
-            </div>
-            <div class="heritage-card reveal rounded-2xl border border-accent/30 bg-surface p-6 shadow-sm">
-                <dt class="font-display text-xl font-bold">Best months to visit</dt>
-                <dd class="mt-3 text-sm leading-relaxed text-muted">
-                    Drier months, roughly March to May, are easier for
-                    sightseeing. For festivals, plan around July to August.
-                </dd>
-            </div>
-            <div class="heritage-card reveal rounded-2xl border border-accent/30 bg-surface p-6 shadow-sm">
-                <dt class="font-display text-xl font-bold">Tourism office hours</dt>
-                <dd class="mt-3 text-sm leading-relaxed text-muted">
-                    Typically Monday to Friday, 8:00 AM to 5:00 PM. Confirm with
-                    the Butuan City Tourism Office before you go.
-                </dd>
-            </div>
-        </dl>
-    </Section>
-
-    <Section
-        id="tourism-inquiry"
-        title="Tourism Inquiry & Feedback"
-        intro="Have a question or suggestion? Send a message using the form below."
-    >
-        <div class="rounded-3xl border border-accent/30 bg-surface p-5 shadow-lg sm:p-8">
-            <ContactForm />
-        </div>
-    </Section>
 </BaseLayout>
