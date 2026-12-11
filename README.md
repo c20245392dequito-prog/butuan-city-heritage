@@ -11,7 +11,7 @@ introduces local landmarks, cultural celebrations, and visitor information.
 - Landmark and festival pages with image cards that zoom on hover.
 - Light and dark themes.
 - Dedicated visit-planning and tourism inquiry pages. The inquiry form sends
-  messages through a Vercel function and Gmail.
+  messages through Web3Forms.
 - Responsive layouts for desktop and mobile screens.
 
 ## Getting Started
@@ -44,34 +44,26 @@ The local development server is available at `http://localhost:4321`.
 | `/plan-your-visit` | Travel and practical visitor information. |
 | `/tourism-inquiry` | Inquiry and feedback form. |
 
-## Gmail Inquiry Delivery on Vercel
+## Web3Forms Inquiry Delivery
 
-The form uses the Vercel serverless function at `/api/send-inquiry`. To enable
-delivery:
+The tourism form submits to Web3Forms, which forwards messages to the inbox
+configured in your Web3Forms account.
 
-1. Enable 2-Step Verification for the Gmail account used to send messages.
-2. Create a Google App Password for this site. Do not use your regular Gmail
-   password. Some Google Workspace accounts disable App Passwords; contact the
-   account administrator if the option is unavailable.
-3. In the Vercel project settings, add these environment variables:
-   - `GMAIL_USER`: the Gmail account used to send inquiry messages.
-   - `GMAIL_APP_PASSWORD`: the Google App Password.
-   - `GMAIL_TO` (optional): a different recipient inbox; defaults to
-     `GMAIL_USER`.
-4. Redeploy the Vercel project after saving the environment variables.
+Set `PUBLIC_WEB3FORMS_ACCESS_KEY` in the Vercel project environment settings,
+then redeploy so Astro includes the key in the form. You can also put it in
+`.env` for local builds. Set the allowed domain in Web3Forms to your deployed
+site's domain.
 
-Keep the App Password in Vercel's environment settings. Never commit it to the
-repository or expose it in browser code. The regular Astro development server
-does not run Vercel's root-level API functions; test email delivery on Vercel
-or with the Vercel CLI.
+The Web3Forms access key is used by the browser form, so it will be present in
+the built page. Use the domain restrictions in your Web3Forms account, and
+never put Gmail passwords or other private credentials in this variable. The
+`.env` file is ignored by Git.
 
 ## Project Structure
 
 ```text
 public/
   images/              Homepage, landmark, and festival images
-api/
-  send-inquiry.js      Vercel function for inquiry email delivery
 src/
   components/          Shared page and card components
   data/                Landmark, festival, and visitor-tip content
